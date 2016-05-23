@@ -81,7 +81,11 @@ WARNING: If you had already install packages from Elassandra, you should clear Y
 [[app-listing]]
 [source,shell]
 ----
-[root@cos7-1]# yum clean all --disablerepo=* --enablerepo=Elassandra
+[root@cos7-1 ~]# yum clean all --disablerepo=* --enablerepo=Elassandra
+Modules complémentaires chargés : fastestmirror
+Nettoyage des dépôts : Elassandra
+Cleaning up everything
+Cleaning up list of fastest mirrors
 ----
 
 [[app-listing]]
