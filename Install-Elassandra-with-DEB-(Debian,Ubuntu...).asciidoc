@@ -122,7 +122,7 @@ sed -i -e "s/listen_address: localhost/listen_address: $(hostname --ip-address)/
 [source,shell]
 
 ----
-sed -i -e "s/listen_address: localhost/listen_address: $(hostname --ip-address)/g" conf/cassandra.yaml----
+sed -i -e "s/rpc_address: localhost/rpc_address: $(hostname --ip-address)/g" conf/cassandra.yaml
 ----
 
 ==== Now set seed adress (with at least two cluster's member IP)
