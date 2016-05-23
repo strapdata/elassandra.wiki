@@ -39,7 +39,7 @@ OK
 [[app-listing]]
 [source,shell]
 ----
-apt-get install python-pip python-cassandra wget libjemalloc1
+apt-get install python-pip python-cassandra wget libjemalloc1 curl
 pip install --upgrade pip
 pip install --upgrade cassandra-driver
 pip install cqlsh
