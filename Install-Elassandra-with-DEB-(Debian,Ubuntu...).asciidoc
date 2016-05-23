@@ -22,6 +22,8 @@ deb http://packages.elassandra.io/deb/   ./
 _EOF_
 ----
 
+NOTE: If you have APT preferences, don't forget to create pref for elassandra
+
 == Import Elassandra GPG public key
 
 [[app-listing]]
@@ -30,6 +32,7 @@ _EOF_
 [root@deb8-1]# wget -O- -q http://packages.elassandra.io/pub/GPG-KEY-Elassandra > /tmp/GPG-KEY-Elassandra
 [root@deb8-1]# apt-key add  /tmp/GPG-KEY-Elassandra
 OK
+[root@deb8-1]# rm -f /tmp/GPG-KEY-Elassandra
 ----
 
 == Install Cassandra Driver, and some useful tools
@@ -38,8 +41,16 @@ OK
 ----
 apt-get install python-pip python-cassandra wget libjemalloc1
 pip install --upgrade pip
-pip install cassandra-driver
+pip install --upgrade cassandra-driver
 pip install cqlsh
+----
+
+NOTE: If you had already installed elassandra from this depot, please clean APT cache 
+
+[[app-listing]]
+[source,shell]
+----
+apt-get clean
 ----
 
 == Get and Install Oracle Java
@@ -81,12 +92,11 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.91-b14, mixed mode)
 root@deb8-1:~# apt-get install elassandra
 ----
 
-WARNING: We need to do some fix
+WARNING: Some fix has to be applied
 [[app-listing]]
 [source,shell]
 ----
-sed -i -e "s/sysconfig/default/g" /opt/elassandra/bin/elassandra
-sed -i -e "s/sysconfig/default/g" /lib/systemd/system/elassandra.service
+root@deb8-1:~# sed -i -e "s?/etc/\${DISTRIB_CONFIG}?\${DISTRIB_CONFIG}?g" /opt/elassandra/bin/elassandra
 ----
 
 == Switch to elassandra administrator user
@@ -135,12 +145,8 @@ sed -i -e "s/- seeds: \"127.0.0.1\"/- seeds: \"${SEED_IPs}\"/g" conf/cassandra.y
 ----
 
 == Start Cassandra
-WARNING: Fix directory
-[[app-listing]]
-[source,shell]
-----
-mkdir -p /opt/elassandra/run
-----
+
+WARNING: These commands must be run as root
 
 [[app-listing]]
 [source,shell]
