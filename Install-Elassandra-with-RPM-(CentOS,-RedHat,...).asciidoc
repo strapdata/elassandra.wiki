@@ -229,7 +229,7 @@ yum install elassandra-kibana
 systemctl start elassandra-kibana
 ----
 
-Kibana should be started, and listen on port 5601, on all IP.
+Kibana should be started, and listening on port 5601, on all IP.
 You can change this in /etc/sysconfig/kibana
 
 .Status (with systemd)
