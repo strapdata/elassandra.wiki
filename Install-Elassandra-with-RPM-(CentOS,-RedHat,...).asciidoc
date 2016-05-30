@@ -214,3 +214,41 @@ systemctl enable elassandra
 
 Created symlink from /etc/systemd/system/multi-user.target.wants/elassandra.service to /usr/lib/systemd/system/elassandra.service.
 ----
+
+== KIBANA
+
+[[app-listing]]
+[source,shell]
+.Install
+----
+yum install elassandra-kibana
+----
+
+.Start (with systemd)
+----
+systemctl start elassandra-kibana
+----
+
+Kibana should be started, and listen on port 5601, on all IP.
+You can change this in /etc/sysconfig/kibana
+
+.Status (with systemd)
+----
+systemctl status elassandra-kibana
+----
+
+.Stop (with systemd)
+----
+systemctl stop elassandra-kibana
+----
+
+.Enable at boot time (with systemd)
+----
+systemctl enable elassandra-kibana
+----
+
+
+
+
+
+
