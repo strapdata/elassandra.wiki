@@ -63,16 +63,17 @@ _EOF_
 [[app-listing]]
 [source,shell]
 ----
-[root@cos7-1]# wget -O- -q http://packages.elassandra.io/pub/RPM-GPG-KEY-Elassandra > /tmp/RPM-GPG-KEY-Elassandra
-[root@cos7-1]# rpm --import /tmp/RPM-GPG-KEY-Elassandra
-[root@cos7-1]# rm -f /tmp/RPM-GPG-KEY-Elassandra
+wget -O- -q http://packages.elassandra.io/pub/RPM-GPG-KEY-Elassandra > /tmp/RPM-GPG-KEY-Elassandra
+rpm --import /tmp/RPM-GPG-KEY-Elassandra
+rm -f /tmp/RPM-GPG-KEY-Elassandra
 ----
 
 === Verify
 [[app-listing]]
 [source,shell]
 ----
-[root@rpmbld1 ~]# rpm -qa gpg-pubkey --qf "%{version}-%{release} %{summary}\n"
+rpm -qa gpg-pubkey --qf "%{version}-%{release} %{summary}\n"
+
 f1d18d84-5724b296 gpg(Elassandra <build@elassandra.org>)
 34ec9cba-54e38751 gpg(Fedora (23) <fedora-23-primary@fedoraproject.org>)
 ----
@@ -84,7 +85,8 @@ WARNING: If you had already install packages from Elassandra, you should clear Y
 [[app-listing]]
 [source,shell]
 ----
-[root@cos7-1 ~]# yum clean all --disablerepo=* --enablerepo=Elassandra
+yum clean all --disablerepo=* --enablerepo=Elassandra
+
 Modules complémentaires chargés : fastestmirror
 Nettoyage des dépôts : Elassandra
 Cleaning up everything
@@ -162,8 +164,9 @@ sed -i -e "s/- seeds: \"127.0.0.1\"/- seeds: \"${SEED_IPs}\"/g" conf/cassandra.y
 [source,shell]
 .With systemctl
 ----
-[root@cos7-2 logs]# systemctl start elassandra
-[root@cos7-2 logs]# systemctl status elassandra
+systemctl start elassandra
+systemctl status elassandra
+
 ● elassandra.service - Elassandra (Cassandra with ElasticSearch integration) service
    Loaded: loaded (/usr/lib/systemd/system/elassandra.service; disabled; vendor preset: disabled)
    Active: active (running) since dim. 2016-05-22 03:19:44 CEST; 3s ago
@@ -182,8 +185,9 @@ mai 22 03:19:44 cos7-2.xcourmont.org su[4500]: (to esandra) root on none
 [source,shell]
 .With systemctl
 ----
-[root@cos7-2 logs]# systemctl stop elassandra
-[root@cos7-2 logs]# systemctl status elassandra
+systemctl stop elassandra
+systemctl status elassandra
+
 ● elassandra.service - Elassandra (Cassandra with ElasticSearch integration) service
    Loaded: loaded (/usr/lib/systemd/system/elassandra.service; disabled; vendor preset: disabled)
    Active: inactive (dead)
@@ -206,6 +210,7 @@ mai 22 03:20:15 cos7-2.xcourmont.org systemd[1]: Stopped Elassandra (Cassandra w
 [source,shell]
 .With systemctl
 ----
-[root@cos7-1 ~]# systemctl enable elassandra
+systemctl enable elassandra
+
 Created symlink from /etc/systemd/system/multi-user.target.wants/elassandra.service to /usr/lib/systemd/system/elassandra.service.
 ----
