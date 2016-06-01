@@ -198,3 +198,49 @@ mai 22 09:20:15 cos7-2.xcourmont.org systemd[1]: Stopped Elassandra (Cassandra w
 [root@cos7-1 ~]# systemctl enable elassandra
 Created symlink from /etc/systemd/system/multi-user.target.wants/elassandra.service to /usr/lib/systemd/system/elassandra.service.
 ----
+
+= Kibana
+
+== Install
+
+[[app-listing]]
+[source,shell]
+----
+apt-get install elassandra-kibana
+----
+
+Just point your browser to http://_younode_:5601
+
+== Start
+
+[[app-listing]]
+[source,shell]
+.With systemctl
+----
+systemctl start elassandra-kibana
+----
+
+== View status
+
+[[app-listing]]
+[source,shell]
+.With systemctl
+----
+systemctl status elassandra-kibana
+----
+
+== Stop
+[[app-listing]]
+[source,shell]
+.With systemctl
+----
+systemctl stop elassandra-kibana
+----
+
+== Enable at boot time
+[[app-listing]]
+[source,shell]
+.With systemctl
+----
+systemctl enable elassandra-kibana
+----
