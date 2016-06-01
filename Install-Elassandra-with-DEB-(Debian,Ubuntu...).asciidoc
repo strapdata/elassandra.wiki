@@ -209,7 +209,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/elassandra.serv
 apt-get install elassandra-kibana
 ----
 
-Just point your browser to http://_younode_:5601
+Just point your browser to http://_yournode_:5601
 
 == Start
 
